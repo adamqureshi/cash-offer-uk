@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cash Offer Intake | Only Used Tesla UK</title>
+  <meta name="description" content="Confirm your Tesla details and upload photos to receive UK cash offers." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg">
+  <header class="header">
+    <div class="container header__row">
+      <a class="brand" href="./">
+        <span class="brand__mark" aria-hidden="true">OUT</span>
+        <span class="brand__text">Only Used Tesla <span class="muted">UK</span></span>
+      </a>
+      <div class="header__cta">
+        <a class="btn btn--ghost" href="./">Back</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container intake">
+      <div class="intake__top">
+        <h1 class="h2">Finish your offer request</h1>
+        <p class="muted">We’ll create a clean data pack for buyers. Takes ~2–4 minutes.</p>
+      </div>
+
+      <div class="progress" aria-label="Progress">
+        <div class="progress__bar" id="progressBar"></div>
+      </div>
+
+      <div class="card">
+        <div class="card__top">
+          <div class="summary" id="leadSummary">
+            <div class="summary__item"><span class="muted">Reg</span> <span id="sumReg">—</span></div>
+            <div class="summary__item"><span class="muted">VIN</span> <span id="sumVin">—</span></div>
+            <div class="summary__item"><span class="muted">Postcode</span> <span id="sumPostcode">—</span></div>
+            <div class="summary__item"><span class="muted">Finance</span> <span id="sumFinance">—</span></div>
+          </div>
+        </div>
+
+        <form id="intakeForm" class="form">
+          <!-- Step 1 -->
+          <section class="stepper" data-step="1">
+            <h2 class="card__title">Vehicle basics</h2>
+
+            <div class="grid2">
+              <label class="field">
+                <span class="field__label">Mileage (miles)</span>
+                <input class="input" name="mileage" inputmode="numeric" placeholder="e.g. 28,450" required />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Plate year (optional)</span>
+                <input class="input" name="plateYear" placeholder="e.g. 23 / 73" />
+                <span class="field__hint">Helpful: 73‑plate = Sept 2023–Feb 2024.</span>
+              </label>
+            </div>
+
+            <div class="grid2">
+              <label class="field">
+                <span class="field__label">MOT valid until</span>
+                <input class="input" name="motExpiry" type="date" />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Service history</span>
+                <select class="select" name="serviceHistory">
+                  <option value="">Select</option>
+                  <option>Main dealer</option>
+                  <option>Independent</option>
+                  <option>Mixed</option>
+                  <option>None</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="navrow">
+              <button class="btn btn--primary" type="button" data-next>Next</button>
+            </div>
+          </section>
+
+          <!-- Step 2 -->
+          <section class="stepper hidden" data-step="2">
+            <h2 class="card__title">Ownership & docs</h2>
+
+            <div class="grid2">
+              <div class="field">
+                <span class="field__label">V5C present?</span>
+                <div class="chips" role="group">
+                  <button type="button" class="chip" data-chip="v5c" data-value="yes" aria-pressed="true">Yes</button>
+                  <button type="button" class="chip" data-chip="v5c" data-value="no" aria-pressed="false">No</button>
+                </div>
+                <input type="hidden" name="v5cPresent" id="v5cPresent" value="yes" />
+              </div>
+
+              <div class="field">
+                <span class="field__label">Private plate to retain?</span>
+                <div class="chips" role="group">
+                  <button type="button" class="chip" data-chip="plate" data-value="no" aria-pressed="true">No</button>
+                  <button type="button" class="chip" data-chip="plate" data-value="yes" aria-pressed="false">Yes</button>
+                </div>
+                <input type="hidden" name="privatePlate" id="privatePlate" value="no" />
+                <span class="field__hint" id="plateHint" style="display:none">Tip: you’ll need to retain it with DVLA before collection.</span>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <label class="field">
+                <span class="field__label">Number of keys</span>
+                <select class="select" name="keys">
+                  <option value="">Select</option>
+                  <option>1</option>
+                  <option>2</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field__label">Accidents / insurance claims (optional)</span>
+                <input class="input" name="accidents" placeholder="Short note (if any)" />
+              </label>
+            </div>
+
+            <div class="navrow">
+              <button class="btn btn--ghost" type="button" data-prev>Back</button>
+              <button class="btn btn--primary" type="button" data-next>Next</button>
+            </div>
+          </section>
+
+          <!-- Step 3 -->
+          <section class="stepper hidden" data-step="3">
+            <h2 class="card__title">Condition</h2>
+
+            <div class="grid2">
+              <div class="field">
+                <span class="field__label">Smoked in?</span>
+                <div class="chips" role="group">
+                  <button type="button" class="chip" data-chip="smoked" data-value="no" aria-pressed="true">No</button>
+                  <button type="button" class="chip" data-chip="smoked" data-value="yes" aria-pressed="false">Yes</button>
+                </div>
+                <input type="hidden" name="smokedIn" id="smokedIn" value="no" />
+              </div>
+
+              <div class="field">
+                <span class="field__label">Wheel / curb rash?</span>
+                <div class="chips" role="group">
+                  <button type="button" class="chip" data-chip="rash" data-value="no" aria-pressed="true">No</button>
+                  <button type="button" class="chip" data-chip="rash" data-value="yes" aria-pressed="false">Yes</button>
+                </div>
+                <input type="hidden" name="wheelRash" id="wheelRash" value="no" />
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="field__label">Tyres (optional)</span>
+              <input class="input" name="tyres" placeholder="e.g. 6mm front, 5mm rear" />
+            </label>
+
+            <label class="field">
+              <span class="field__label">Notes (optional)</span>
+              <textarea class="textarea" name="notes" rows="4" placeholder="Anything buyers should know…"></textarea>
+            </label>
+
+            <div class="navrow">
+              <button class="btn btn--ghost" type="button" data-prev>Back</button>
+              <button class="btn btn--primary" type="button" data-next>Next</button>
+            </div>
+          </section>
+
+          <!-- Step 4 -->
+          <section class="stepper hidden" data-step="4">
+            <h2 class="card__title">Photos & video</h2>
+            <p class="muted">This is a demo upload (no server). We’ll show you what we captured.</p>
+
+            <div class="upload">
+              <div class="upload__row">
+                <div>
+                  <div class="upload__title">Upload photos</div>
+                  <div class="upload__sub muted">Exterior, interior, wheels, screen, tyres, charge port.</div>
+                </div>
+                <label class="btn btn--ghost">
+                  <input type="file" id="photoInput" accept="image/*" multiple hidden />
+                  Choose photos
+                </label>
+              </div>
+
+              <div class="thumbs" id="thumbs"></div>
+
+              <div class="divider"></div>
+
+              <label class="field">
+                <span class="field__label">Walk‑around video (optional link)</span>
+                <input class="input" name="videoUrl" placeholder="Paste a link (Google Drive, Dropbox, etc.)" />
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3 class="h3">Contact details</h3>
+            <div class="grid2">
+              <label class="field">
+                <span class="field__label">Your name</span>
+                <input class="input" name="name" autocomplete="name" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Mobile</span>
+                <input class="input" name="phone" inputmode="tel" autocomplete="tel" placeholder="07..." required />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input class="input" name="email" type="email" autocomplete="email" required />
+            </label>
+
+            <label class="check">
+              <input type="checkbox" required />
+              <span>I agree to be contacted about offers. <span class="muted">(GDPR: no spam, no resale.)</span></span>
+            </label>
+
+            <div class="navrow">
+              <button class="btn btn--ghost" type="button" data-prev>Back</button>
+              <button class="btn btn--primary" type="submit">Submit request</button>
+            </div>
+
+            <p class="fineprint">
+              Next step (for production): send this payload to your backend, notify buyers within radius, and show offers.
+            </p>
+          </section>
+        </form>
+      </div>
+
+      <div class="card hidden" id="successCard">
+        <div class="card__top">
+          <h2 class="card__title">Request submitted</h2>
+          <p class="card__sub">This demo saved your data locally and shows the payload below.</p>
+        </div>
+
+        <div class="codebox">
+          <pre id="payloadOut">{}</pre>
+        </div>
+
+        <div class="navrow">
+          <a class="btn btn--primary" href="./">Done</a>
+          <button class="btn btn--ghost" id="downloadBtn" type="button">Download JSON</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

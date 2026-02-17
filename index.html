@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cash Offer for Your Tesla | Only Used Tesla UK</title>
+  <meta name="description" content="Get multiple cash offers from vetted UK Tesla buyers. Enter your reg or VIN, answer a few questions, upload photos, and compare offers." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__row">
+      <a class="brand" href="./">
+        <span class="brand__mark" aria-hidden="true">OUT</span>
+        <span class="brand__text">Only Used Tesla <span class="muted">UK</span></span>
+      </a>
+
+      <nav class="nav">
+        <a href="#how" class="nav__link">How it works</a>
+        <a href="#why" class="nav__link">Why us</a>
+        <a href="#faq" class="nav__link">FAQ</a>
+      </nav>
+
+      <div class="header__cta">
+        <a class="btn btn--ghost" href="mailto:contact@onlyusedtesla.co.uk">Dealer? Email us</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="pill">UK cash offer — private, fast, no obligation</div>
+          <h1>Sell your Tesla for the best price. Compare multiple offers.</h1>
+          <p class="lead">
+            Enter your <strong>reg</strong> (or VIN), confirm details, upload photos, and we’ll notify the right UK buyers.
+            <span class="muted">We never sell your information.</span>
+          </p>
+
+          <div class="trust">
+            <div class="trust__item">
+              <div class="trust__icon">£</div>
+              <div class="trust__text">
+                <div class="trust__title">Multiple offers</div>
+                <div class="trust__sub">From vetted UK buyers</div>
+              </div>
+            </div>
+            <div class="trust__item">
+              <div class="trust__icon">⏱</div>
+              <div class="trust__text">
+                <div class="trust__title">Fast turnaround</div>
+                <div class="trust__sub">Often same day</div>
+              </div>
+            </div>
+            <div class="trust__item">
+              <div class="trust__icon">🔒</div>
+              <div class="trust__text">
+                <div class="trust__title">GDPR‑ready</div>
+                <div class="trust__sub">You control your data</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hero__card" id="start">
+          <div class="card__top">
+            <h2 class="card__title">Get offers</h2>
+            <p class="card__sub">Start with your number plate, or use VIN.</p>
+          </div>
+
+          <form id="startForm" class="form">
+            <label class="field">
+              <span class="field__label">Reg (number plate)</span>
+              <div class="field__row">
+                <input id="regInput" name="reg" class="input input--mono" inputmode="text" autocomplete="off"
+                  placeholder="AB12 CDE" maxlength="8" />
+                <button type="button" class="btn btn--ghost btn--sm" id="useVinBtn">Use VIN</button>
+              </div>
+              <span class="field__hint">We’ll format it automatically. Example: AB12 CDE</span>
+            </label>
+
+            <label class="field hidden" id="vinWrap">
+              <span class="field__label">VIN (17 characters)</span>
+              <input id="vinInput" name="vin" class="input input--mono" inputmode="text" autocomplete="off"
+                placeholder="5YJ..." maxlength="17" />
+              <span class="field__hint">If your reg isn’t handy, VIN works too.</span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Postcode</span>
+              <input id="postcodeInput" name="postcode" class="input" inputmode="text" autocomplete="postal-code"
+                placeholder="SW1A 1AA" />
+              <span class="field__hint">Used to match local buyers & collection.</span>
+            </label>
+
+            <div class="field">
+              <span class="field__label">Finance outstanding?</span>
+              <div class="chips" role="group" aria-label="Finance outstanding">
+                <button type="button" class="chip" data-chip="finance" data-value="no" aria-pressed="true">No</button>
+                <button type="button" class="chip" data-chip="finance" data-value="yes" aria-pressed="false">Yes</button>
+              </div>
+              <input type="hidden" id="financeOutstanding" name="financeOutstanding" value="no" />
+              <span class="field__hint">If yes, we can still proceed — buyers can settle on collection.</span>
+            </div>
+
+            <div class="field hidden" id="financeDetails">
+              <div class="grid2">
+                <label class="field">
+                  <span class="field__label">Finance type</span>
+                  <select id="financeType" class="select" name="financeType">
+                    <option value="">Select</option>
+                    <option value="HP">HP</option>
+                    <option value="PCP">PCP</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field__label">Settlement amount (£)</span>
+                  <input id="settlement" class="input" name="settlement" inputmode="decimal" placeholder="e.g. 18,750" />
+                </label>
+              </div>
+              <div class="grid2">
+                <label class="field">
+                  <span class="field__label">Finance company</span>
+                  <input id="financeCompany" class="input" name="financeCompany" placeholder="e.g. Black Horse" />
+                </label>
+                <label class="field">
+                  <span class="field__label">Agreement no. (optional)</span>
+                  <input id="agreementNo" class="input" name="agreementNo" placeholder="Optional" />
+                </label>
+              </div>
+            </div>
+
+            <button class="btn btn--primary btn--lg" type="submit">Continue</button>
+
+            <div class="divider"></div>
+            <div class="chatbox">
+              <div class="chatbox__left">
+                <div class="chatbox__title">Prefer to chat?</div>
+                <div class="chatbox__sub">Tap to open a placeholder AI chat.</div>
+              </div>
+              <button type="button" class="btn btn--ghost" id="openChatBtn">Chat</button>
+            </div>
+
+            <p class="fineprint">
+              By continuing, you agree to our <a href="#" onclick="openModal('terms')">Terms</a> and
+              <a href="#" onclick="openModal('privacy')">Privacy</a>. We only use your details to obtain offers.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <h2>How it works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step__num">1</div>
+            <div class="step__title">Enter reg / VIN</div>
+            <div class="step__text">Tell us which Tesla and where it is.</div>
+          </div>
+          <div class="step">
+            <div class="step__num">2</div>
+            <div class="step__title">Confirm details</div>
+            <div class="step__text">Mileage, MOT, service history, keys & condition.</div>
+          </div>
+          <div class="step">
+            <div class="step__num">3</div>
+            <div class="step__title">Upload photos</div>
+            <div class="step__text">Exterior, interior, wheels & a quick walk‑around.</div>
+          </div>
+          <div class="step">
+            <div class="step__num">4</div>
+            <div class="step__title">Compare offers</div>
+            <div class="step__text">Pick the best buyer for price and speed.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="why">
+      <div class="container why">
+        <div>
+          <h2>Why Only Used Tesla UK</h2>
+          <p class="muted">
+            We’re a Tesla‑focused marketplace built by an operator who’s been in the space for 11 years in the USA.
+            This UK page is a simple MVP holding page to start collecting leads and routing them to buyers.
+          </p>
+          <ul class="bullets">
+            <li><strong>Tesla‑specific</strong> language and checks (MOT, V5C, finance settlement).</li>
+            <li><strong>Dealer friendly</strong> data pack (keys, tyres, smoke, wheel rash).</li>
+            <li><strong>Clean flow</strong> — minimal steps, mobile‑first, fat‑finger friendly.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <div class="callout__title">Dealers / buyers</div>
+          <div class="callout__text">Want these UK Tesla leads? Email us to get early access.</div>
+          <a class="btn btn--primary" href="mailto:contact@onlyusedtesla.co.uk?subject=UK%20Cash%20Offer%20Buyer%20Signup">Become a buyer</a>
+          <div class="callout__fine muted">Early access is free while we build inventory.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Is this a guaranteed offer?</summary>
+            <p>No — this is an offer request. Buyers may ask for more photos or a quick call before finalising.</p>
+          </details>
+          <details>
+            <summary>What if I have finance outstanding?</summary>
+            <p>Still fine. Many buyers can settle finance on collection; we ask for an estimated settlement figure.</p>
+          </details>
+          <details>
+            <summary>Do you charge me?</summary>
+            <p>Not for requesting offers. If you accept a buyer’s offer, any fee (if applicable) is discussed upfront.</p>
+          </details>
+          <details>
+            <summary>Will you sell my information?</summary>
+            <p>No. Your details are only used to obtain offers from relevant UK buyers. You can request deletion any time.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container cta">
+        <h2>Ready to get offers?</h2>
+        <p class="muted">Enter your reg and postcode to start.</p>
+        <a class="btn btn--primary btn--lg" href="#start">Start now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <div class="muted">© <span id="year"></span> Only Used Tesla UK • MVP holding page</div>
+      <div class="footer__links">
+        <a href="#" onclick="openModal('privacy')">Privacy</a>
+        <a href="#" onclick="openModal('terms')">Terms</a>
+        <a href="mailto:contact@onlyusedtesla.co.uk">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal" id="modal">
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__top">
+        <div class="modal__title" id="modalTitle">Title</div>
+        <button class="iconbtn" type="button" aria-label="Close" id="modalCloseBtn">×</button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
